@@ -300,7 +300,7 @@ const BrowseScreen: React.FC<BrowseScreenProps> = ({navigation}) => {
 
       {/* e2e tests (dev builds only) */}
       {__DEV__ && <View testID="browse-state" pointerEvents="none" accessible
-        accessibilityLabel={`saved:${sentences.length} shown:${filteredSentences.length} favorites:${favoriteIds.size}`}
+        accessibilityLabel={`saved:${sentences.length} shown:${filteredSentences.length} favorites:${favoriteIds.size} icons:${sentences.map(s => s.icon || '').join(',')} editing:${editingSentence ? 1 : 0} picker:${isEmojiPickerOpen ? 1 : 0} editIcon:${editIcon}`}
         style={{ position: 'absolute', left: 0, top: 0, width: 1, height: 1, opacity: 0.01 }} />}
       {/* Search Bar */}
       <View style={styles.searchContainer}>
@@ -369,6 +369,7 @@ const BrowseScreen: React.FC<BrowseScreenProps> = ({navigation}) => {
                 <View style={styles.captionGroup}>
                   <Text style={styles.inputLabel}>{strings.favorites.caption}</Text>
                   <TextInput
+                    testID="edit-caption-input"
                     style={styles.textInputField}
                     value={editCaption}
                     onChangeText={setEditCaption}
@@ -383,6 +384,7 @@ const BrowseScreen: React.FC<BrowseScreenProps> = ({navigation}) => {
                   <Text style={styles.inputLabel}>{strings.favorites.icon}</Text>
                   <TouchableOpacity
                     style={styles.iconPreviewButton}
+                    testID="edit-icon-btn"
                     onPress={() => setIsEmojiPickerOpen(true)}
                     activeOpacity={0.7}>
                     <Text style={styles.iconPreviewText}>
@@ -396,12 +398,14 @@ const BrowseScreen: React.FC<BrowseScreenProps> = ({navigation}) => {
               <View style={styles.editModalButtons}>
                 <TouchableOpacity
                   style={[styles.editModalButton, styles.cancelButton]}
+                  testID="edit-cancel-btn"
                   onPress={handleCancelEdit}
                   activeOpacity={0.7}>
                   <Text style={styles.cancelButtonText}>{strings.common.cancel}</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   style={[styles.editModalButton, styles.saveButton]}
+                  testID="edit-save-btn"
                   onPress={handleSaveCaptionIcon}
                   activeOpacity={0.7}>
                   <MyIcon info={{ name: 'checkmark', type: 'Ionicons', color: '#FFFFFF', size: 18 }} />

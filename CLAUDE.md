@@ -21,8 +21,7 @@ selected at runtime via an `appContext` of `'issieboard' | 'issievoice' | 'issie
 ## React Native general info
 - The developer works iOS first. so porting an enhancement, is only after iOS is perfectly working. see `android/PORTING_INSTRUCTIONS.md` when needed, - **Never write Android logic from scratch** - always port from the iOS implementation
 - Git: developer prefers to commit on his own - so do not create commits w/o being asked
-- Do not use npm xcoderun to build and deploy. and don't run metro yourself.
-  Developer prefers to use XCode and deploy from there, and run Metro on his own
+- Do not use npm xcoderun to build and deploy. Developer prefers to use XCode and deploy from there.
 - when focusing on debugging Java, read ANDROID_BUILD_SETUP.md
 
 ## Code Structure
