@@ -14,9 +14,9 @@ import React_RCTAppDelegate
  *
  * URL handling also moves here. Under the scene life cycle UIKit no longer calls
  * `application(_:open:options:)`, so the `issieboard://` scheme and file imports
- * are handled by the scene callbacks below and forwarded to RCTLinkingManager —
- * that is what keeps `Linking.getInitialURL()` and `Linking.addEventListener`
- * working in JS.
+ * are handled by the scene callbacks below: a launch URL is passed to React Native
+ * as the launch URL (`Linking.getInitialURL()`), a URL opened while the app runs is
+ * posted to RCTLinkingManager's notification (`Linking.addEventListener('url')`).
  */
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
   var window: UIWindow?
@@ -122,9 +122,26 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     if url.isFileURL {
       guard let appDelegate = UIApplication.shared.delegate as? AppDelegate,
             let tempURL = appDelegate.securelyCopyToTemp(url: url) else { return false }
-      return RCTLinkingManager.application(UIApplication.shared, open: tempURL, options: options)
+      return sendToReactNative(url: tempURL)
     }
 
-    return RCTLinkingManager.application(UIApplication.shared, open: url, options: options)
+    return sendToReactNative(url: url)
+  }
+
+  /**
+   * Emits the URL to JS (`Linking.addEventListener('url')`).
+   * RCTLinkingManager.application(_:open:options:) does nothing in a scene-delegate app (it returns
+   * NO when the Info.plist has a scene manifest), and RCTLinkingManager.scene(_:openURLContexts:) can
+   * only forward the original URL, not the temp copy. So post the notification RCTLinkingManager
+   * listens for (its postNotificationWithURL: is private).
+   */
+  @discardableResult
+  private func sendToReactNative(url: URL) -> Bool {
+    NotificationCenter.default.post(
+      name: NSNotification.Name("RCTOpenURLNotification"),
+      object: nil,
+      userInfo: ["url": url.absoluteString]
+    )
+    return true
   }
 }
