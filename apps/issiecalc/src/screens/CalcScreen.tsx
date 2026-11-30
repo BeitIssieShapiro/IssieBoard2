@@ -23,6 +23,9 @@ import { MyIcon } from '@beitissieshapiro/issie-shared/dist/icons';
 import { SPEAK_ICON_NAME, SPEAK_ICON_COLOR } from '../speakIcon';
 import { useHoldCountdown } from '../hooks/useHoldCountdown';
 
+// The settings gear, the same icon as IssieDice's settings button
+const SETTINGS_ICON = 'setting';
+
 // The calculator layout is size-critical: the expression and result are measured
 // and fitted to the display, and the keypad segments are fixed-height. Letting the
 // OS accessibility text size scale them breaks the layout, so this screen uses a
@@ -655,8 +658,9 @@ const CalcScreen: React.FC<CalcScreenProps> = ({ navigation }) => {
         onPress={() => setMenuOpen(true)}
         activeOpacity={0.6}
         hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
+        <MyIcon info={{ name: SETTINGS_ICON, type: 'AntDesign', size: 16, color: '#FFFFFF' }} />
         <Text style={[styles.modeChipText, { color: '#FFFFFF' }]}>
-          {'⚙▾'}{calcMode === 'both' ? (isScientific ? '  f(x)' : '  ÷≡') : ''}
+          {'▾'}{calcMode === 'both' ? (isScientific ? '  f(x)' : '  ÷≡') : ''}
         </Text>
       </TouchableOpacity>
       {angleIndicator}
@@ -831,7 +835,7 @@ const CalcScreen: React.FC<CalcScreenProps> = ({ navigation }) => {
             <Text style={styles.countdownText}>{openInText(gearHold.countdown)}</Text>
           )}
           <TouchableOpacity testID="calc-settings-btn" style={styles.gearButton} {...gearHold.pressProps}>
-            <Text style={[styles.gearIcon, { color: dimTextColor }]}>⚙</Text>
+            <MyIcon info={{ name: SETTINGS_ICON, type: 'AntDesign', size: 33, color: dimTextColor }} />
           </TouchableOpacity>
         </View>
       </View>
@@ -1086,8 +1090,8 @@ const CalcScreen: React.FC<CalcScreenProps> = ({ navigation }) => {
             <TouchableOpacity
               style={styles.menuItem}
               {...menuSettingsHold.pressProps}>
-              <Text style={styles.menuItemText}>
-                {'⚙  '}
+              <MyIcon info={{ name: SETTINGS_ICON, type: 'AntDesign', size: 17, color: '#FFFFFF' }} style={styles.menuItemIcon} />
+              <Text style={[styles.menuItemText, styles.menuItemTextWithIcon]}>
                 {menuSettingsHold.countdown !== null
                   ? openInText(menuSettingsHold.countdown)
                   : strings.settings.calcSettings}
@@ -1121,7 +1125,6 @@ const styles = StyleSheet.create({
     fontSize: 18, color: '#000000', backgroundColor: '#FFFFFF',
     borderRadius: 12, overflow: 'hidden', paddingHorizontal: 10, paddingVertical: 4, marginRight: 8,
   },
-  gearIcon: { fontSize: 33, color: '#8E8E93' },
   // Carries the flex:1 the display used to own, so the display still takes all
   // the height left between the top bar and the keypad. Painted in the keypad's
   // colour, so the gap below the display and the area outside its rounded
@@ -1260,6 +1263,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16, paddingVertical: 12,
   },
   menuItemText: { fontSize: 16, color: '#FFFFFF' },
+  menuItemIcon: { marginRight: 8 },
+  menuItemTextWithIcon: { flex: 1 },
   menuCheck: { fontSize: 16, color: '#FFFFFF', marginLeft: 16, width: 16, textAlign: 'right' },
   menuSeparator: { height: StyleSheet.hairlineWidth, backgroundColor: '#48484A', marginVertical: 4 },
 
